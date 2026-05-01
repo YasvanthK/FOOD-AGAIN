@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Food Again</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='scripts.js') }}" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="logo">
+            <h1>FOOD AGAIN</h1>
+            <p>EAT. ENJOY. REPEAT.</p>
+            <br>
+            <br>
+            
+            <center>
+    <h3 class="heading-text">CUSTOMER LOGIN</h3>
+</center>
+
+        </div>
+        
+        <div class="form-table">
+    <br>
+    <div class="error-msg" id="loginError"></div>
+
+    <div class="input-wrapper">
+        <div class="input-label">
+            <i class="fas fa-envelope"></i>
+            <h4>Email</h4>
+        </div>
+        <input type="email" placeholder="Email" id="loginEmail">
+    </div>
+
+    <div class="input-wrapper">
+        <div class="input-label">
+            <i class="fas fa-lock"></i>
+            <h4>Password</h4>
+        </div>
+        <input type="password" placeholder="Password" id="loginPassword">
+    </div>
+
+    <button class="btn" onclick="loginUser()">Login</button>
+
+    <div class="footer-link">
+        Don't have an account?
+        <a href="{{ url_for('register_page') }}" style="color: rgb(252, 7, 7);">Register</a>
+    </div>
+</div>
+<br>
+<br>
+    </div>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Home - Food Again</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<script src="{{ url_for('static', filename='scripts.js') }}" defer></script>
+</head>
+<body>
+    <br>
+    <br>
+<div class="header">
+    <br>
+    <br>
+    <br>
+    <center style="color: rgb(232, 236, 238);"><h1>FOOD AGAIN</h1>
+    <h4>EAT.ENJOY.REPEAT.</h4></center>
+   
+    
+     
+<!-- Logout Button -->
+<br><br><br>
+<a href="{{ url_for('logout') }}" class="logout-btn">
+    <br>
+    <i class="fas fa-sign-out-alt"></i> Logout
+</a>
+
+<!-- My Orders Button -->
+<a href="{{ url_for('orders_page') }}" class="orders-btn">
+    <i class="fas fa-receipt"></i> My Orders
+</a>
+
+<!-- View Cart Button -->
+<a href="{{ url_for('cart_page') }}" class="cart-btn">
+    <i class="fas fa-shopping-cart"></i> View Cart
+</a>
+
+
+</div>
+<h2 style="color: aliceblue;">Hello, {{ user_name }}!</h2>
+<br>
+<br>
+
+<div class="limited-offer-section">
+    <a href="{{ url_for('limited_offer') }}" class="limited-btn">
+    <img src="{{ url_for('static', filename='images/lim_of.jpg') }}" alt="Limited Offer">
+</a>
+
+</div>
+<br>
+
+<h2 style="color: aliceblue;">Veg Items</h2>
+<br>
+<div class="items-container">
+    {% for item in veg_items %}
+    <div class="food-item">
+        <img src="{{ url_for('static', filename='images/' + item.image) }}" alt="{{ item.name }}">
+        <h3>{{ item.name }}</h3>
+        <p>₹{{ item.price }}</p>
+        <input type="number" id="qty-veg-{{ loop.index }}" min="1" value="1">
+
+        <!-- Restaurant Selection Dropdown -->
+        <select id="res-veg-{{ loop.index }}">
+            <option value="">Select Restaurant</option>
+            {% for res in restaurants %}
+                <option value="{{ res.id }}">{{ res.restaurant_name }}</option>
+            {% endfor %}
+        </select>
+<br>
+    <button onclick="addToCart('{{ item.name }}','veg',{{ item.price }}, 'qty-veg-{{ loop.index }}', 'res-veg-{{ loop.index }}')">Add to Cart</button>
+
+
+    </div>
+    {% endfor %}
+</div>
+<br>
+<br>
+<h2 style="color: aliceblue;">Non-Veg Items</h2>
+<br>
+<div class="items-container">
+    {% for item in nonveg_items %}
+    <div class="food-item">
+        <img src="{{ url_for('static', filename='images/' + item.image) }}" alt="{{ item.name }}" class=".limited-btn img:hover">
+        <h3>{{ item.name }}</h3>
+        <p>₹{{ item.price }}</p>
+        <input type="number" id="qty-nonveg-{{ loop.index }}" min="1" value="1">
+
+        <!-- Restaurant Selection Dropdown -->
+        <select id="res-nonveg-{{ loop.index }}">
+            <option value="">Select Restaurant</option>
+            {% for res in restaurants %}
+                <option value="{{ res.id }}">{{ res.restaurant_name }}</option>
+            {% endfor %}
+        </select>
+
+         </select>
+    <button onclick="addToCart('{{ item.name }}','nonveg',{{ item.price }}, 'qty-nonveg-{{ loop.index }}', 'res-nonveg-{{ loop.index }}')">Add to Cart</button>
+
+    </div>
+    {% endfor %}
+</div>
+
+<br>
+<br>
+<br>
+<br>
+<!-- Chatbot -->
+ <!-- Chatbot -->
+<div id="chatBot" class="fixed inset-0 flex items-center justify-center z-50 hidden">
+  <div id="chatWindow" class="bg-white text-black w-80 h-96 rounded-2xl shadow-xl flex flex-col">
+    <div class="bg-orange-600 text-white p-3 rounded-t-2xl flex justify-between items-center">
+      <span>🤖 FoodAgain Support</span>
+      <button onclick="toggleChat()">✖</button>
+    </div>
+    <div id="chatMessages" class="flex-1 p-3 overflow-y-auto text-sm space-y-2"></div>
+    <div class="p-2 flex">
+      <input id="chatInput" type="text" placeholder="Type a message..."
+        class="flex-1 border rounded-lg px-2 py-1 text-sm" 
+        onkeydown="if(event.key==='Enter') sendMessage()">
+      <button onclick="sendMessage()" class="ml-2 bg-orange-600 text-white px-3 py-1 rounded-lg">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- Chat toggle button -->
+<button onclick="toggleChat()" class="fixed bottom-5 right-5 bg-orange-600 text-white p-3 rounded-full shadow-lg hover:bg-orange-700 z-50">
+  💬
+</button>
+
+</body>
+</html>

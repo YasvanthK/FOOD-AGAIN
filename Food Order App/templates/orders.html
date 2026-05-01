@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Orders - Food Again</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<script src="{{ url_for('static', filename='scripts.js') }}" defer></script>
+</head>
+<body>
+    
+<div class="header">
+    <center><h2 style="color: aliceblue;">MY ORDERS</h2></center>
+    
+<div class="header" style="text-align: center; margin-bottom: 20px;">
+    <a href="/home" class="orders-btn" style="display:inline-block; margin:10px; padding:10px 20px; background:#ff6f61; color:#fff; border-radius:5px; text-decoration:none;">
+        🏠 Home
+    </a>
+<br>
+    <button class="logout-btn" onclick="logoutUser()" style="display:inline-block; margin:10px; padding:10px 20px; background:#ff5722; color:#fff; border:none; border-radius:5px; cursor:pointer;">
+        🔒 Logout
+    </button>
+</div>
+
+    
+  <br>
+  <br>
+
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Type</th>
+            <th>Quantity</th>
+            <th>Total Price (₹)</th>
+            <th>Restaurant</th> <!-- NEW COLUMN -->
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr style="color: rgb(17, 17, 17);">
+            <td>{{ order.item_name }}</td>
+            <td>{{ order.item_type }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>{{ order.total_price }}</td>
+            <td>{{ order.restaurant_name or 'N/A' }}</td> <!-- DISPLAY RESTAURANT -->
+            <td>{{ order.status }}</td>
+            <td>
+                {% if order.status != 'cancelled' %}
+<button onclick="cancelOrder({{ order.id }})" class="cancel-btn">Cancel Order</button>
+
+                {% else %}
+                -
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+
+</body>
+</html>

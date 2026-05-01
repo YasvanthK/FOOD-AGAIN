@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Restaurant Registration - Food Again</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='scripts.js') }}" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="logo">
+      <h1>FOOD AGAIN</h1>
+      <p>EAT. ENJOY. REPEAT.</p>
+      <br>
+      <center>
+        <h3 class="heading-text">RESTAURANT REGISTRATION</h3>
+      </center>
+    </div>
+
+    <div class="form-table">
+      <div class="error-msg" id="resRegError"></div>
+
+      <div class="input-wrapper">
+        <div class="input-label">
+          <i class="fas fa-user"></i>
+          <h4>Owner Name</h4>
+        </div>
+        <input type="text" placeholder="Enter Owner Name" id="resName">
+      </div>
+
+      <div class="input-wrapper">
+        <div class="input-label">
+          <i class="fas fa-utensils"></i>
+          <h4>Restaurant Name</h4>
+        </div>
+        <input type="text" placeholder="Enter Restaurant Name" id="restaurantName">
+      </div>
+
+      <div class="input-wrapper">
+        <div class="input-label">
+          <i class="fas fa-envelope"></i>
+          <h4>Email</h4>
+        </div>
+        <input type="email" placeholder="Enter Email Address" id="resEmail">
+      </div>
+
+      <div class="input-wrapper">
+        <div class="input-label">
+          <i class="fas fa-lock"></i>
+          <h4>Password</h4>
+        </div>
+        <input type="password" placeholder="Enter Password" id="resPassword">
+      </div>
+
+      <div class="input-wrapper">
+        <div class="input-label">
+          <i class="fas fa-phone"></i>
+          <h4>Phone Number</h4>
+        </div>
+        <input type="text" placeholder="Enter Phone Number" id="resPhone">
+      </div>
+
+      <div class="input-wrapper">
+        <div class="input-label">
+          <i class="fas fa-map-marker-alt"></i>
+          <h4>Restaurant Address</h4>
+        </div>
+        <input type="text" placeholder="Enter Restaurant Address" id="resAddress">
+      </div>
+
+      <button class="btn" onclick="registerRestaurant()">Register</button>
+
+      <div class="footer-link">
+        Already have an account? 
+        <a href="{{ url_for('res_login_page') }}" style="color: darkred;">Login</a>
+      </div>
+    </div>
+
+    <br><br>
+  </div>
+</body>
+</html>

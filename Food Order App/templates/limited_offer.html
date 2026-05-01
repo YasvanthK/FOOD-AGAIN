@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Limited Offers - Food Again</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<style>
+    body {
+        background-color: #f4eeee;
+        color: white;
+        font-family: Arial, sans-serif;
+    }
+
+    .header {
+        text-align: center;
+        padding: 20px;
+        background-color: #252424;
+        color: rgb(247, 243, 243);
+    }
+
+    .orders-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        padding: 10px 15px;
+        background-color: #ff9800;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+    .items-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .food-item {
+        background-color: #fbf8f8;
+        border-radius: 12px;
+        margin: 15px;
+        padding: 15px;
+        width: 250px;
+        text-align: center;
+        color: black;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+        transition: 0.3s;
+        position: relative;
+    }
+
+    .food-item:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    }
+
+    .food-item img {
+        width: 200px;
+        height: 150px;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+
+    .price {
+        color: #ff9800;
+        font-weight: bold;
+        margin: 5px 0;
+    }
+
+    .quantity {
+        color: #388e3c;
+        font-weight: 500;
+        margin: 3px 0;
+    }
+
+    .add-btn {
+        background-color: #ff9800;
+        color: rgb(216, 6, 6);
+        padding: 8px 12px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        margin-top: 8px;
+    }
+
+    .add-btn:hover {
+        background-color: #e68900;
+    }
+
+    .quality-btn {
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        padding: 6px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        margin-top: 8px;
+    }
+
+    .quality-btn:hover {
+        background-color: #43a047;
+    }
+
+    .quality-info {
+        display: none;
+        background-color: #fffbe6;
+        border-radius: 8px;
+        padding: 10px;
+        margin-top: 10px;
+        color: #333;
+        font-size: 14px;
+        box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+        text-align: left;
+    }
+
+    .show {
+        display: block;
+        animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+</style>
+</head>
+<body>
+    <div class="header">
+        <h1>Limited Offers</h1>
+        <h4>🔥 Special items from canceled orders — 50% Off!</h4>
+        <a href="{{ url_for('home_page') }}" class="orders-btn">🏠 Home</a>
+    </div>
+
+    <div class="items-container">
+        {% if limited_items %}
+            {% for item in limited_items %}
+            <div class="food-item">
+                {% set image_name = item.image if item.image and item.image != '' else (item.item_type + loop.index|string + '.jpg') %}
+                <img src="{{ url_for('static', filename='images/' + image_name) }}" alt="{{ item.item_name }}">
+
+                <h3>{{ item.item_name }}</h3>
+                <p>🏪 Restaurant: {{ item.restaurant_name }}</p>
+
+                {% set unit_price = (item.total_price / item.quantity) | round(2) %}
+                {% set half_price = (unit_price / 2) | round(2) %}
+                <p class="price">💰 ₹{{ half_price }} (50% OFF)</p>
+                <p class="quantity">📦 Quantity: {{ item.quantity }}</p>
+
+                <form action="{{ url_for('place_order') }}" method="post" onsubmit="return submitOrder(this, {{ item.id }})">
+                    <input type="hidden" name="item_name" value="{{ item.item_name }}">
+                    <input type="hidden" name="item_type" value="{{ item.item_type }}">
+                    <input type="hidden" name="price" value="{{ half_price }}">
+                   
+    </select>
+                    <input type="number" name="quantity" min="1" max="{{ item.quantity }}" value="1" required>
+                    <input type="hidden" name="restaurant_id" value="{{ item.restaurant_id }}">
+                    <button type="submit" class="add-btn">🛒 Order</button>
+                </form>
+
+                <button class="quality-btn" onclick="toggleQuality({{ loop.index }})">✨ View Quality</button>
+                <div id="quality-{{ loop.index }}" class="quality-info">
+                    <strong>Quality Info:</strong><br>
+                    • Freshly prepared from previous canceled order<br>
+                    • Hygienically repacked and temperature maintained ❄️<br>
+                    • Best before: <b>2 hours</b><br>
+                    • Type: <b>{{ item.item_type|capitalize }}</b><br>
+                    • Taste rating: ⭐⭐⭐⭐☆
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <center><h2 style="color:white;">No limited offer items right now!</h2></center>
+        {% endif %}
+    </div>
+
+<script>
+function toggleQuality(index) {
+    const box = document.getElementById("quality-" + index);
+    box.classList.toggle("show");
+}
+
+// Submit limited offer order via AJAX
+function submitOrder(form, itemId) {
+    const formData = new FormData(form);
+
+    const payload = {
+        item_id: itemId,
+        item_name: formData.get('item_name'),
+        item_type: formData.get('item_type'),
+        price: formData.get('price'),
+        quantity: formData.get('quantity'),
+        restaurant_id: formData.get('restaurant_id')
+    };
+
+    fetch("/place_order", {
+        method: "POST",
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        if (data.success) {
+            location.reload(); // Refresh page to remove item from limited offers
+        }
+    })
+    .catch(err => alert('Error placing order: ' + err));
+
+    return false; // prevent default form submit
+}
+</script>
